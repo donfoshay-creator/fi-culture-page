@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fi Brand Portal — Culture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #E8FF00;
+      --black: #1a1a1a;
+      --white: #FFFFFF;
+      --gray-bg: #f2f2f2;
+      --gray-text: #777;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--gray-bg);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: var(--yellow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .nav-logo .fi-mark {
+      width: 32px;
+      height: 32px;
+      background: var(--black);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--white);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.6;
+    }
+
+    .nav-cta {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-cta::after {
+      content: '→';
+      font-size: 14px;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero-banner {
+      background: var(--black);
+      padding: 36px 40px 40px;
+    }
+
+    .hero-banner h1 {
+      color: var(--white);
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    /* ── CONTENT WRAPPER ── */
+    .content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px 120px;
+    }
+
+    /* ── SECTION SPACING ── */
+    .section {
+      margin-bottom: 120px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      height: 1px;
+      background: rgba(26, 26, 26, 0.1);
+      margin-bottom: 120px;
+    }
+
+    /* ── SECTION 01: MEMOJI HERO ── */
+    .section-hero {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--yellow);
+      padding: 80px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 520px;
+    }
+
+    .memoji-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .memoji-grid .memoji {
+      width: 72px;
+      height: 72px;
+      font-size: 56px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .memoji-grid .memoji:hover {
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    .section-hero .hero-text {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(48px, 8vw, 100px);
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: -3px;
+      line-height: 1;
+      text-align: center;
+      margin: 32px 0;
+    }
+
+    /* hero clip reveal — starts visible, animates if JS adds class */
+    .hero-text.clip-animate {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-text.clip-animate.animated {
+      clip-path: inset(0 0% 0 0);
+    }
+
+    /* ── SECTION 02: INTRO ── */
+    .section-intro h3 {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 48px;
+      max-width: 100%;
+      color: var(--black);
+    }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      width: 100vw;
+      margin-left: calc(-48px - ((100vw - 1200px) / 2));
+      position: relative;
+    }
+
+    @media (max-width: 1296px) {
+      .marquee-wrapper {
+        margin-left: -48px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .marquee-wrapper {
+        margin-left: -20px;
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: marquee-scroll 30s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .marquee-track img {
+      width: 320px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION 03: LEADERS ── */
+    .section-leaders h3 {
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: var(--black);
+      margin-bottom: 56px;
+    }
+
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      align-items: start;
+    }
+
+    .leader-card {
+      position: relative;
+      background: rgba(26, 26, 26, 0.04);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .leader-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(232, 255, 0, 0.35);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      border-radius: 20px;
+    }
+
+    .leader-card:hover::after {
+      opacity: 1;
+    }
+
+
+
+    .leader-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .leader-card .card-info {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .leader-card .name {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--white);
+      background: var(--black);
+      padding: 6px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .leader-card .title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--black);
+      background: var(--white);
+      padding: 6px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ── SECTION 04: EVENTS ── */
+    .events-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .events-header h3 {
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: var(--black);
+    }
+
+    .confetti {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .confetti span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: confetti-float 2.5s ease-in-out infinite;
+    }
+
+    .confetti span:nth-child(1) { background: var(--yellow); animation-delay: 0s; }
+    .confetti span:nth-child(2) { background: #FF5C5C; animation-delay: 0.25s; }
+    .confetti span:nth-child(3) { background: #5CE1FF; animation-delay: 0.5s; }
+    .confetti span:nth-child(4) { background: var(--yellow); animation-delay: 0.15s; }
+    .confetti span:nth-child(5) { background: #FF5C5C; animation-delay: 0.4s; }
+
+    @keyframes confetti-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(12deg); }
+    }
+
+    .events-tagline {
+      font-size: 18px;
+      color: var(--gray-text);
+      margin-bottom: 64px;
+    }
+
+    .event-block {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 64px;
+      padding-bottom: 64px;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+    }
+
+    .event-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .event-info h4 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .event-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .event-info p {
+      font-size: 16px;
+      color: var(--gray-text);
+      line-height: 1.7;
+    }
+
+    .event-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .event-photos img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      transition: transform 0.3s;
+    }
+
+    .event-photos img:first-child {
+      grid-column: 1 / -1;
+      height: 260px;
+    }
+
+    .event-photos img:hover {
+      transform: scale(1.02);
+    }
+
+    /* ── CULTURE STORIES ── */
+    .stories-heading {
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: var(--black);
+      margin-bottom: 48px;
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .story-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      aspect-ratio: 1;
+      cursor: pointer;
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .story-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .story-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(26, 26, 26, 0.85), transparent);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .story-card:hover .story-overlay {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-name {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    .story-title {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 4px;
+      padding-left: 16px;
+    }
+
+    /* ── QUOTE ── */
+    .section-quote {
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .big-quote {
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      line-height: 1.3;
+      color: var(--black);
+      max-width: 900px;
+      margin: 0 auto 24px;
+      font-style: normal;
+      border: none;
+      padding: 0;
+    }
+
+    .quote-attribution {
+      font-size: 16px;
+      color: var(--gray-text);
+      font-weight: 500;
+    }
+
+    /* ── SECTION 05: JOIN CTA ── */
+    .section-join {
+      background: var(--yellow);
+      border-radius: 24px;
+      padding: 100px 48px;
+      text-align: center;
+    }
+
+    .section-join h3 {
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      color: var(--black);
+      margin-bottom: 36px;
+      line-height: 1.1;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 16px 40px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ── SCROLL REVEAL (sections) ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── TEXT ANIMATE: per-word stagger ── */
+    .text-animate .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .text-animate.animated .word {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── HERO TEXT: left-to-right clip reveal ── */
+    .hero-text {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-text.animated {
+      clip-path: inset(0 0% 0 0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .leaders-grid { grid-template-columns: repeat(3, 1fr); }
+      .leader-card:nth-child(4n+2) { margin-top: 80px; }
+      .leader-card:nth-child(4n+3) { margin-top: 30px; }
+      .leader-card:nth-child(4n+4) { margin-top: 100px; }
+      .event-block { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .hero-banner { padding: 32px 20px; }
+      .hero-banner h1 { font-size: 32px; }
+      .content { padding: 48px 20px 80px; }
+      .section { margin-bottom: 80px; }
+      .divider { margin-bottom: 80px; }
+      .section-hero { min-height: 320px; padding: 48px 24px; }
+      .memoji-grid .memoji { width: 56px; height: 56px; font-size: 42px; }
+      .leaders-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .event-photos { grid-template-columns: 1fr; }
+      .event-photos img:first-child { height: 200px; }
+      .section-join { padding: 60px 24px; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">
+      <span class="fi-mark">fi</span>
+      Brand Portal
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">We are Fi</a></li>
+      <li><a href="#">Identity</a></li>
+      <li><a href="#">Partnerships</a></li>
+      <li><a href="#">Press</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Visit fitracking.com</a>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <div class="hero-banner">
+    <h1>Culture</h1>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- SECTION 01: Memoji hero -->
+    <section class="section section-hero reveal">
+      <div class="memoji-grid" id="memoji-top">
+        <span class="memoji">👩‍🦰</span><span class="memoji">🧑‍💻</span><span class="memoji">👨‍🦱</span><span class="memoji">👩‍🦳</span><span class="memoji">🧔</span><span class="memoji">👩</span><span class="memoji">🧑</span><span class="memoji">👨‍🦲</span><span class="memoji">👩‍🦱</span><span class="memoji">🧑‍🦰</span>
+      </div>
+      <h2 class="hero-text">Humans of Fi</h2>
+      <div class="memoji-grid" id="memoji-bottom">
+        <span class="memoji">👨</span><span class="memoji">👩‍🦲</span><span class="memoji">🧑‍🦱</span><span class="memoji">👨‍🦳</span><span class="memoji">👩‍💻</span><span class="memoji">🧔‍♀️</span><span class="memoji">👱</span><span class="memoji">👩‍🦰</span><span class="memoji">🧑‍🦳</span><span class="memoji">👨‍🦱</span>
+      </div>
+    </section>
+
+    <!-- SECTION 02: Introduction -->
+    <section class="section section-intro reveal" style="margin-top: -60px;">
+      <h3 class="text-animate">Despite what you may think, our company isn't run by dogs. We are a collection of pet-loving makers and doers that work every day to bring you a better Fi experience.</h3>
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80" alt="Friends laughing together">
+          <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=500&q=80" alt="Team celebration">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=500&q=80" alt="Group dinner">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=500&q=80" alt="Party fun">
+          <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=500&q=80" alt="Coworkers having fun">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=500&q=80" alt="People celebrating">
+          <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?w=500&q=80" alt="Fun gathering">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&q=80" alt="Cheering group">
+          <!-- duplicate set for seamless loop -->
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&q=80" alt="Friends laughing together">
+          <img src="https://images.unsplash.com/photo-1543807535-eceef0bc6599?w=500&q=80" alt="Team celebration">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=500&q=80" alt="Group dinner">
+          <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=500&q=80" alt="Party fun">
+          <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=500&q=80" alt="Coworkers having fun">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=500&q=80" alt="People celebrating">
+          <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?w=500&q=80" alt="Fun gathering">
+          <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&q=80" alt="Cheering group">
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 03: Leadership -->
+    <section class="section section-leaders reveal">
+      <h3 class="text-animate">Pack Leaders</h3>
+      <div class="leaders-grid">
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Jonathan Bensamoun">
+          <div class="card-info">
+            <span class="name">Jonathan Bensamoun</span>
+            <span class="title">CEO & Co-Founder</span>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80" alt="Loren Kirkby">
+          <div class="card-info">
+            <span class="name">Loren Kirkby</span>
+            <span class="title">CTO & Co-Founder</span>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Ryan Adair">
+          <div class="card-info">
+            <span class="name">Ryan Adair</span>
+            <span class="title">Head of Brand</span>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80" alt="Bob Blake">
+          <div class="card-info">
+            <span class="name">Bob Blake</span>
+            <span class="title">VP Hardware & Ops</span>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Darrell Stone">
+          <div class="card-info">
+            <span class="name">Darrell Stone</span>
+            <span class="title">VP Product</span>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Ginji Wang">
+          <div class="card-info">
+            <span class="name">Ginji Wang</span>
+            <span class="title">CFO</span>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?w=400&q=80" alt="Gwyn Krueger">
+          <div class="card-info">
+            <span class="name">Gwyn Krueger</span>
+            <span class="title">VP of CX</span>
+          </div>
+        </div>
+        <div class="leader-card">
+          <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=400&q=80" alt="Tom Stein">
+          <div class="card-info">
+            <span class="name">Tom Stein</span>
+            <span class="title">General Counsel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- SECTION 04: Events -->
+    <section class="section reveal">
+      <div class="events-header">
+        <h3 class="text-animate">Events at Fi</h3>
+      </div>
+      <p class="events-tagline text-animate">Pets aren't the only ones who need playtime.</p>
+
+      <div class="event-block">
+        <div class="event-info">
+          <h4>Geomutts</h4>
+          <p>A skeleton crew of Fi employees host a takeover event at a dog park in the U.S. every month.</p>
+        </div>
+        <div class="event-photos">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="Geomutts event 1">
+          <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80" alt="Geomutts event 2">
+          <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&q=80" alt="Geomutts event 3">
+        </div>
+      </div>
+
+      <div class="event-block">
+        <div class="event-info">
+          <h4>UniFi</h4>
+          <p>The entire company meets up in a new location every year for team bonding, education and karaoke. Dog-related songs only though.</p>
+        </div>
+        <div class="event-photos">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="UniFi retreat 1">
+          <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80" alt="UniFi retreat 2">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80" alt="UniFi retreat 3">
+        </div>
+      </div>
+
+      <div class="event-block">
+        <div class="event-info">
+          <h4>Off the Clock</h4>
+          <p>In between our big events, we get together for cooking classes, game nights and even more karaoke.</p>
+        </div>
+        <div class="event-photos">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=600&q=80" alt="Social event 1">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt="Social event 2">
+          <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=400&q=80" alt="Social event 3">
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="section section-quote reveal">
+      <blockquote class="big-quote text-animate">"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada."</blockquote>
+      <p class="quote-attribution">— Don Foshay, Senior Copywriter</p>
+    </section>
+
+    <!-- CULTURE STORIES -->
+    <section class="section reveal">
+      <h3 class="text-animate stories-heading">Culture Stories</h3>
+      <div class="stories-grid">
+        <div class="story-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Don Foshay">
+          <div class="story-overlay">
+            <span class="story-name">Don Foshay</span>
+            <span class="story-title">Senior Copywriter</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80" alt="Asa Kohrman">
+          <div class="story-overlay">
+            <span class="story-name">Asa Kohrman</span>
+            <span class="story-title">Product Researcher</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80" alt="Izzy Rothstein">
+          <div class="story-overlay">
+            <span class="story-name">Izzy Rothstein</span>
+            <span class="story-title">Sr. Manager, People Operations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: Join -->
+    <section class="section section-join reveal">
+      <h3 class="text-animate">Looking to join the pack?</h3>
+      <a href="#" class="cta-btn">View Careers</a>
+    </section>
+
+  </div>
+
+  <!-- SCROLL ANIMATIONS -->
+  <script>
+    // Wrap words in spans for stagger animation
+    document.querySelectorAll('.text-animate').forEach(el => {
+      const text = el.textContent;
+      el.innerHTML = text.split(' ').map(word =>
+        `<span class="word">${word}</span>`
+      ).join(' ');
+    });
+
+    // Section reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // Text word-stagger
+    const textEls = document.querySelectorAll('.text-animate');
+    const textObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animated');
+          const words = entry.target.querySelectorAll('.word');
+          words.forEach((w, i) => {
+            w.style.transitionDelay = `${i * 0.04}s`;
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+    textEls.forEach(el => textObserver.observe(el));
+
+    // Hero text clip reveal — trigger on load
+    const heroText = document.querySelector('.hero-text');
+    if (heroText) {
+      heroText.classList.add('clip-animate');
+      setTimeout(() => heroText.classList.add('animated'), 300);
+    }
+  </script>
+
+</body>
+</html>
